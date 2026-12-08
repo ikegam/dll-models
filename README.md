@@ -2,6 +2,8 @@
 
 [fcitx5-dll](https://github.com/ikegam/fcitx5-dll) 2.0.0 以降で使う、パック済みの表（DLLNGRMH v2）です。
 
+`tables-2026.12.08` では `base.ngram` を作り直しました。前の文字ごとに、後に来る文字が何種類あるかも持たせています（`dll-train --continuations`）。fcitx5-dll は、この数がある表では文脈の点数に Witten-Bell 法を使います。この数を読まない古い fcitx5-dll でも、これまでどおり使えます。ほかの3つの表は 2026.12.07 と同じです。
+
 | ファイル | 中身 | 元データ | ライセンス |
 |---|---|---|---|
 | `base.ngram` | 文字3-gram | 日本語版Wikipedia本文 | CC BY-SA 4.0（`LICENSE`） |
@@ -30,10 +32,13 @@ fcitx5 -r -d
 fcitx5-dll の README の「ベースモデル」の手順で元の表を作り、次のようにパックしました。
 
 ```sh
+dll-train --continuations -o 元の表/base.ngram jawiki.txt   # base.ngram（2026.12.08 から）
 dll-pack -i 元の表 -o . --only-dict /usr/share/skk/SKK-JISYO.L
 ```
 
-評価（jawikinews と jawikibooks から作った 4460 件、学習に使っていない文）では、第1候補が正しかったのは 3842 件でした（辞書順では 3720 件）。
+評価（jawikinews と jawikibooks から作った 4460 件、学習に使っていない文）では、第1候補が正しかったのは 3842 件でした（辞書順では 3720 件）。これは 2026.12.07 の表での数字です。
+
+2026.12.08 の表は、別に作った 5000 件（同じく jawikinews と jawikibooks から）で比べました。fcitx5-dll（`d598f21` 以降）で、第1候補が正しかったのは 4361 件です。2026.12.07 の表では 4341 件でした。
 
 ## 無保証
 
